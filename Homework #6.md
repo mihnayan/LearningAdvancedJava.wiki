@@ -1,6 +1,9 @@
 Все параметры сервера вынести в ресурсы, даже если эти параметры не изменны:
 
 1. Создать интерфейс 'Resource' и класс 'GameSessionResource', в котором хранить все переменные, необходимые для создания игровой сессии.
-1. Создать класс 'ResourceFactory', который можно сделать либо Singleton, либо Context. Получать ресурс можно следующим образом:
+1. Создать класс 'ResourceFactory', который можно сделать либо Singleton, либо Context. Внутрь `ResourceFactory` полезно положить виртуальную файловую систему (VFS). Получать ресурс можно следующим образом: 
 
-    GameSessionResource resource = (GameSessionResource) ResourceFactory.instance().get("./GameResource.xml");
+    `GameSessionResource resource = (GameSessionResource) ResourceFactory.instance().get("./GameResource.xml");`
+1. Ресурсы рекомендуется хранить в каталоге `./data`
+1. Загрузку ресурсов рекомендуется осуществлять при старте сервера используя итератор VFS (обойти все ресурсы и загрузить их). 
+1. Хранить загруженные ресурсы рекомендуется в `Map<String, Resource>`
