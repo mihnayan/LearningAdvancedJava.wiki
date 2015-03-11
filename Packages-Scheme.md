@@ -1,6 +1,6 @@
 `main`
 ***
-`frontend` `gameMechanics` `dbService`
+`frontend` `gameMechanics` `dbService` `accountService`
 ***
 `messageSystem` `resourceSystem`
 ***
